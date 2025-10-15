@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Emoji Surprise 🎉</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(160deg, #ffafbd, #ffc3a0);
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: #fff;
+            text-shadow: 1px 1px 5px #000;
+            margin-bottom: 50px;
+        }
+
+        .emoji-container {
+            font-size: 8rem;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 12px;
+            background-color: #ffffffcc;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 300px;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 500px) {
+            .emoji-container {
+                font-size: 6rem;
+            }
+            h1 {
+                font-size: 1.5rem;
+                margin-bottom: 30px;
+            }
+            .btn {
+                font-size: 1rem;
+                padding: 12px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎯 Scan Success! Here's Your Emoji:</h1>
+    <div class="emoji-container" id="emoji"></div>
+    <button class="btn" onclick="showEmoji()">🔄 Show Another</button>
+
+    <script>
+        const emojis = [
+            "😄", "😂", "😍", "🥰", "😎", "🤩", "🤯", "🥳", "😱", "😭",
+            "😡", "🤔", "😴", "😇", "🤪", "😈", "🤤", "😜", "🤓", "🫠",
+            "🥶", "🥵", "😳", "🫣", "🤭", "😏", "🙃", "🤠", "🫡", "😐",
+            "😶", "😑", "😬", "🫤", "😮‍💨", "🫥", "🤧", "🥲", "💀", "👻"
+        ];
+
+        function getRandomEmoji() {
+            const randomIndex = Math.floor(Math.random() * emojis.length);
+            return emojis[randomIndex];
+        }
+
+        function showEmoji() {
+            document.getElementById("emoji").textContent = getRandomEmoji();
+        }
+
+        // Show a random emoji when the page loads
+        window.onload = showEmoji;
+    </script>
+
+</body>
+</html>
